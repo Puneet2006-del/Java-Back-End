@@ -1,0 +1,35 @@
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# Maven and Gradle
+target/
+build/
+.gradle/
+out/
+
+# Java compiled files
+*.class
+
+# Logs
+*.log
+
+# Sensitive configuration
+.env
+.env.*
+application-local.properties
+application-local.yml
+hibernate-local.cfg.xml
+
+# Windows files
+Thumbs.db
+Desktop.ini
