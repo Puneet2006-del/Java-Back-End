@@ -3,11 +3,11 @@ package com.SpringCart.ecom_proj.controller;
 import com.SpringCart.ecom_proj.model.Product;
 import com.SpringCart.ecom_proj.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -31,6 +31,23 @@ public class ProductController {
 
     @GetMapping("/products/{prodId}")
     public ResponseEntity<Product> getProduct(@PathVariable int prodId){
-        return new ResponseEntity<>(service.getProductByID(prodId), HttpStatus.OK) ;
+        Product product = service.getProductByID(prodId);
+        if (product != null){
+            return new ResponseEntity<>(product, HttpStatus.OK) ;
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @GetMapping("/product")
+    public ResponseEntity<?> addProduct(@RequestPart Product product,
+                                        @RequestPart MultipartFile imageFile){
+        try{
+             Product product1 =  service.addProduct(product, imageFile);
+             return new ResponseEntity<>(product1,HttpStatus.OK);
+        }catch (Exception e){
+            return new ResponseEntity<>(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
     }
 }
