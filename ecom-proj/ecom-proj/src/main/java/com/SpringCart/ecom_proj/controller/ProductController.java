@@ -28,4 +28,9 @@ public class ProductController {
     public List<Product> getAllProducts(){
         return service.getAllProducts();
     }
+
+    @GetMapping("/products/{prodId}")
+    public Product getProduct(@PathVariable int prodId){
+        return service.getProductByID(prodId);
+    }
 }
