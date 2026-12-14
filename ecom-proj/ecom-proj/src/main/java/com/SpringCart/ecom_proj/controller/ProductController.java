@@ -30,7 +30,7 @@ public class ProductController {
     }
 
     @GetMapping("/products/{prodId}")
-    public Product getProduct(@PathVariable int prodId){
-        return service.getProductByID(prodId);
+    public ResponseEntity<Product> getProduct(@PathVariable int prodId){
+        return new ResponseEntity<>(service.getProductByID(prodId), HttpStatus.OK) ;
     }
 }
