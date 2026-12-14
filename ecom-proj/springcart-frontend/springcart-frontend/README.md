@@ -20,10 +20,4 @@ Storefront UI for the `ecom-proj` Spring Boot backend.
 - Product details dialog
 - Cart with quantity limits based on stock (kept in the browser's localStorage)
 
-Checkout is disabled until the backend has an orders endpoint.
 
-## Things you may want to change
-
-- Currency: `CURRENCY` in `src/utils.js` (for example "INR")
-- Backend field names: `normalize()` in `src/api.js` is the only place that knows them
-- Production: set `VITE_API_URL` (see `.env.example`) or add `@CrossOrigin` to the controller
