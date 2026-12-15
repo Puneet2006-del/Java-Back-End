@@ -62,4 +62,20 @@ public class ProductController {
                 .body(product.getImageData());
     }
 
+    @PutMapping("/product/{prodId}")
+
+    public ResponseEntity<String> updateProduct(@PathVariable int prodId,@RequestPart Product product,
+                                                @RequestPart MultipartFile imageFile){
+        Product product1 = null;
+        try {
+            product1 = service.updateProduct(prodId, product, imageFile);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        if(product1 != null){
+            return new ResponseEntity<>("Updated", HttpStatus.OK);
+        }else{
+            return new ResponseEntity<>("Failed to update",HttpStatus.BAD_REQUEST);
+        }
+    }
 }
