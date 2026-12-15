@@ -31,6 +31,7 @@ public class ProductService {
     }
 
     public Product updateProduct(int prodId, Product product, MultipartFile imageFile) throws IOException {
+//        product.setProd_ID(prodId);
         product.setImageData(imageFile.getBytes());
         product.setImageName(imageFile.getOriginalFilename());
         product.setImageType(imageFile.getContentType());

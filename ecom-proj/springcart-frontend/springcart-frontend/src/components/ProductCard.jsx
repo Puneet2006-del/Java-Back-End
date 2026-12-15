@@ -7,7 +7,7 @@ function stockLabel(p) {
   return { text: "In stock", tone: "in" };
 }
 
-export default function ProductCard({ product, inCart, onOpen, onAdd }) {
+export default function ProductCard({ product, inCart, onOpen, onAdd, onEdit, onDelete }) {
   const stock = stockLabel(product);
   const soldOut = stock.tone === "out";
   const maxed = inCart >= product.quantity;
@@ -34,6 +34,15 @@ export default function ProductCard({ product, inCart, onOpen, onAdd }) {
         <span className="price">{money(product.price)}</span>
         <button className="btn btn--primary" disabled={soldOut || maxed} onClick={() => onAdd(product)}>
           {soldOut ? "Unavailable" : maxed ? "All in cart" : inCart ? `Add another (${inCart})` : "Add to cart"}
+        </button>
+      </div>
+
+      <div className="card__admin">
+        <button className="link" onClick={() => onEdit(product)} aria-label={`Edit ${product.name}`}>
+          Edit
+        </button>
+        <button className="link link--danger" onClick={() => onDelete(product)} aria-label={`Delete ${product.name}`}>
+          Delete
         </button>
       </div>
     </article>

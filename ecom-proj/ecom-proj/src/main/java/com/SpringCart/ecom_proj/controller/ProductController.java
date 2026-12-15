@@ -4,11 +4,13 @@ import com.SpringCart.ecom_proj.model.Product;
 import com.SpringCart.ecom_proj.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -63,7 +65,6 @@ public class ProductController {
     }
 
     @PutMapping("/product/{prodId}")
-
     public ResponseEntity<String> updateProduct(@PathVariable int prodId,@RequestPart Product product,
                                                 @RequestPart MultipartFile imageFile){
         Product product1 = null;
@@ -90,7 +91,7 @@ public class ProductController {
         }
     }
 
-    @GetMapping("/product/keyword")
+    @GetMapping("/products/keyword")
     public ResponseEntity<List<Product>> searchProducts(@RequestParam String keyword){
         System.out.println("Searching with " + keyword);
         List<Product> products = service.searchProducts(keyword);
