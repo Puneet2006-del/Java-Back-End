@@ -89,4 +89,11 @@ public class ProductController {
             return new ResponseEntity<>("Product Not Found", HttpStatus.OK);
         }
     }
+
+    @GetMapping("/product/keyword")
+    public ResponseEntity<List<Product>> searchProducts(@RequestParam String keyword){
+        System.out.println("Searching with " + keyword);
+        List<Product> products = service.searchProducts(keyword);
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
 }
