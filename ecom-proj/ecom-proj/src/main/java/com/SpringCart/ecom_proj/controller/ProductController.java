@@ -50,4 +50,16 @@ public class ProductController {
         }
 
     }
+
+    @GetMapping("/product/{prodId}/image")
+    public ResponseEntity<byte[]> getImageByProductID(@PathVariable int prodId) {
+        Product product = service.getProductByID(prodId);
+        if (product == null || product.getImageData() == null || product.getImageType() == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.valueOf(product.getImageType()))
+                .body(product.getImageData());
+    }
+
 }
