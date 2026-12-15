@@ -36,4 +36,8 @@ public class ProductService {
         product.setImageType(imageFile.getContentType());
         return repo.save(product);
     }
+
+    public void deleteProduct(int prodId) {
+        repo.deleteById(prodId);
+    }
 }
