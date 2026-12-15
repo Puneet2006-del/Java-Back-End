@@ -17,7 +17,7 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int prod_ID;
+    private Integer prod_ID;
 
     private String prodName;
     private String desc;

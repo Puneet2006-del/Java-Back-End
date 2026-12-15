@@ -39,7 +39,7 @@ public class ProductController {
         }
     }
 
-    @GetMapping("/product")
+    @PostMapping("/product")
     public ResponseEntity<?> addProduct(@RequestPart Product product,
                                         @RequestPart MultipartFile imageFile){
         try{
