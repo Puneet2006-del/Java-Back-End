@@ -1,4 +1,4 @@
-package com.security.SpringSecurity;
+package com.security.SpringSecurity.model;
 
 public class Student {
 
