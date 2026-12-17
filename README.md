@@ -23,3 +23,13 @@ This repository documents my hands-on Java backend learning. It brings together 
    ```
 
 2. Open the SpringCart backend in IntelliJ using the `pom.xml` under `ecom-proj`, then run the Spring Boot application on port `8080`.
+
+3. From the repository root, open a separate PowerShell terminal and start the frontend.
+
+   ```powershell
+   cd ecom-proj\springcart-react
+   npm ci
+   npm run dev
+   ```
+
+4. Open the URL Vite prints, usually `http://localhost:5173`.
