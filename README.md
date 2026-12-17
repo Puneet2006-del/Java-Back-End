@@ -50,3 +50,15 @@ This repository documents my hands-on Java backend learning. It brings together 
 | [SpringSecurity](./SpringSecurity) | Spring Security practice |
 | [JUnit_FrameWork](./JUnit_FrameWork) | Unit testing practice with JUnit |
 | [Maven-Demo-Application](./Maven-Demo-Application) | Maven project structure, dependencies, and builds |
+
+## What This Repository Demonstrates
+
+- Building REST APIs and connecting them to a React frontend.
+- Organizing Spring Boot applications into controller, service, and repository layers.
+- Working with relational data through JDBC, Hibernate, and Spring Data JPA.
+- Uploading and serving product images through REST endpoints.
+- Managing Java dependencies with Maven and writing unit tests with JUnit.
+
+## Author
+
+Built and maintained by [Puneet Singh](https://github.com/Puneet2006-del).
