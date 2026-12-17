@@ -33,3 +33,5 @@ This repository documents my hands-on Java backend learning. It brings together 
    ```
 
 4. Open the URL Vite prints, usually `http://localhost:5173`.
+
+5. SpringCart uses an in-memory H2 database. Restarting the backend reloads the sample data and clears changes made during the previous session.
