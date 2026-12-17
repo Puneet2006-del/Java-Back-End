@@ -35,3 +35,18 @@ This repository documents my hands-on Java backend learning. It brings together 
 4. Open the URL Vite prints, usually `http://localhost:5173`.
 
 5. SpringCart uses an in-memory H2 database. Restarting the backend reloads the sample data and clears changes made during the previous session.
+
+6. ## Repository Structure
+
+| Project | What it covers |
+| --- | --- |
+| [JDBC_Code](./JDBC_Code) | Connecting Java applications to a database and executing SQL through JDBC |
+| [SpringJDBCDemo](./SpringJDBCDemo) | Database access using Spring JDBC |
+| [Hibernate-Demo](./Hibernate-Demo) | Object-relational mapping and database operations with Hibernate |
+| [DemoSpring](./DemoSpring) and [demoApp](./demoApp) | Spring and Spring Boot fundamentals |
+| [simpleWebApp](./simpleWebApp) | REST CRUD operations backed by an in-memory collection |
+| [springDataJPA](./springDataJPA) | Database-backed CRUD using Spring Data JPA |
+| [FirstWebApplication](./FirstWebApplication) and [eclipse-workspace](./eclipse-workspace) | Java web application practice with servlets, JSP, and REST services |
+| [SpringSecurity](./SpringSecurity) | Spring Security practice |
+| [JUnit_FrameWork](./JUnit_FrameWork) | Unit testing practice with JUnit |
+| [Maven-Demo-Application](./Maven-Demo-Application) | Maven project structure, dependencies, and builds |
