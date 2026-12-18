@@ -22,4 +22,9 @@ public class UserController {
         return service.register(user);
     }
 
+    @PostMapping("/login")
+    public String login(Users user){
+        return "success";
+    }
+
 }
