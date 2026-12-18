@@ -24,7 +24,7 @@ public class UserController {
 
     @PostMapping("/login")
     public String login(Users user){
-        return "success";
+        return service.verify(user);
     }
 
 }
