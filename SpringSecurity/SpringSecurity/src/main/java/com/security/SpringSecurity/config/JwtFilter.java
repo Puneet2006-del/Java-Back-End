@@ -2,6 +2,7 @@ package com.security.SpringSecurity.config;
 
 import com.security.SpringSecurity.service.JWTService;
 import com.security.SpringSecurity.service.MyUserDetailsService;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,10 +13,11 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
 
+@Component
 public class JwtFilter extends OncePerRequestFilter {
 
     @Autowired
@@ -30,12 +32,17 @@ public class JwtFilter extends OncePerRequestFilter {
         String token = null;
         String username = null;
 
-        if(authHeader != null && authHeader.startsWith("Bearer ")){
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
             token = authHeader.substring(7);
-            username = jwtService.extractToken(token);
+            try {
+                username = jwtService.extractUserName(token);
+            } catch (JwtException | IllegalArgumentException e) {
+                // invalid or expired token: leave the user unauthenticated
+                // protected URLs will then answer 401
+            }
         }
 
-        if (username != null && SecurityContextHolder.getContext().getAuthentication() != null){
+        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null){
 
             UserDetails userDetails = context.getBean(MyUserDetailsService.class)
                     .loadUserByUsername(username);
