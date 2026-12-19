@@ -46,11 +46,14 @@ public class JWTService {
                 .compact();
     }
 
-    private Key getKey() {
+    private SecretKey getKey() {
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
+    public String extractUserName(String token){
+        return extractClaim(token, Claims::getSubject);
+    }
 
     public String extractToken(String token) {
         return extractClaim(token, Claims::getSubject);
@@ -62,13 +65,21 @@ public class JWTService {
     }
 
     private Claims extractAllClaims(String token) {
-
-        return Jwts.parserBuilder()
-                .setSigningKey(getKey())
+        return Jwts.parser()
+                .verifyWith(getKey())
                 .build().parseClaimsJws(token).getBody();
     }
 
     public boolean validateToke(String token, UserDetails userDetails) {
-        return true;
+        final String userName =  extractUserName(token);
+        return(userName.equals(userDetails.getUsername()) && !isTokenExpired(token));
+    }
+
+    private boolean isTokenExpired(String token) {
+        return extractExpiration(token).before(new Date());
+    }
+
+    private Date extractExpiration(String token) {
+        return extractClaim(token, Claims :: getExpiration);
     }
 }
