@@ -32,10 +32,10 @@ public class SecurityConfiguration {
 
         http.csrf(customizer -> customizer.disable());
         http.authorizeHttpRequests(request -> request
-                .requestMatchers("register", "login")
+                .requestMatchers("/register", "/login", "/error")
                 .permitAll()
                 .anyRequest().authenticated());
-        http.formLogin(Customizer.withDefaults());
+//        http.formLogin(Customizer.withDefaults());
         http.httpBasic(Customizer.withDefaults());
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
