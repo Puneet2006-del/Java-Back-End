@@ -11,6 +11,7 @@
     <Loggers>
         <Root level="trace">
             <AppenderRef ref="Console"/>
+            <AppenderRef ref="LoggingToFile"/>
         </Root>
     </Loggers>
 </Configuration>
