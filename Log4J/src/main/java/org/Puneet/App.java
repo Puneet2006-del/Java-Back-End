@@ -14,7 +14,7 @@ package org.Puneet;
 //
 //Object Renderer: provides string representation of the login information.
 //
-//Log MAnager: reads the configuration parameters.
+//Log Manager: Read the configuration parameters.
 
 public class App 
 {
