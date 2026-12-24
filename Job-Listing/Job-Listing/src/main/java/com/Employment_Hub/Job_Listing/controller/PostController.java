@@ -25,6 +25,11 @@ public class PostController {
         return repo.findAll();
     }
 
+    @GetMapping("/posts/{text}")
+    public List<Post> search(@PathVariable String text){
+        return repo.findAll();
+    }
+
     @PostMapping("/post")
     public Post addPost(@RequestBody Post post){
         return repo.save(post);
