@@ -1,0 +1,38 @@
+package com.Employment_Hub.Job_Listing.repository;
+
+import com.Employment_Hub.Job_Listing.model.Post;
+import com.mongodb.client.AggregateIterable;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
+import org.bson.Document;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+@Component
+public class SearchRepositoryImplementation implements SearchRepository{
+
+    @Autowired
+    MongoClient client;
+
+    @Override
+    public List<Post> findByText(String text) {
+
+        final List<Post> posts = new ArrayList<>();
+
+        MongoDatabase database = client.getDatabase("Job-Portal-DataBase");
+        MongoCollection<Document> collection = database.getCollection("Database-For-The-Jobs");
+        AggregateIterable<Document> result = collection.aggregate(Arrays.asList(new Document("$search",
+                        new Document("index", "default")
+                                .append("text",
+                                        new Document("query", "java")
+                                                .append("path", Arrays.asList("techs", "desc", "profile")))),
+                new Document("$sort",
+                        new Document("exp", 1L))));
+
+        return posts;
+    }
+}

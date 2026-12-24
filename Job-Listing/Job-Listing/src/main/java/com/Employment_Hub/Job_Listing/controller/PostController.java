@@ -2,6 +2,7 @@ package com.Employment_Hub.Job_Listing.controller;
 
 import com.Employment_Hub.Job_Listing.model.Post;
 import com.Employment_Hub.Job_Listing.repository.PostRepository;
+import com.Employment_Hub.Job_Listing.repository.SearchRepository;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,9 @@ public class PostController {
 
     @Autowired
     PostRepository repo;
+    
+    @Autowired
+    SearchRepository srepo;
 
     @RequestMapping(value = "/")
     public void redirect(HttpServletResponse response) throws IOException {
@@ -27,7 +31,7 @@ public class PostController {
 
     @GetMapping("/posts/{text}")
     public List<Post> search(@PathVariable String text){
-        return repo.findAll();
+        return srepo.findByText(text);
     }
 
     @PostMapping("/post")
